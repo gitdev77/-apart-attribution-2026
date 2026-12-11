@@ -24,6 +24,7 @@
 | J1-R6/R7/R8 | O9 parameters, cfg-1.2 pilot-informed changes, reconciliation of the two O9 proposals — approved (Devansh, Medha) as amended by J1-R9. Detailed entries below | Freeze scoring before main data is seen |
 | J1-R9 | Medha's amendments to J1-R8, G1 conditions and recorded deviations — approved (Devansh, Medha); C4 *k* open. Detailed entry below | Keep H2 informative; record ordering deviation |
 | J1-R10 | C4 *k* = 12 recorded; Medha confirms the J1-R9 amendments; G1 condition (b) now refers to analysis commit 41bbb63 — approved (Devansh, Medha). Detailed entry below | Close O9 and J1-R9 (a)/(c) before main scoring |
+| J1-R11 | Pre-scoring verification and joint approval to proceed with the frozen protocol (G1 GO) — approved (Devansh, Medha). Detailed entry below | J1-R9 (a)–(d) satisfied; main data unchanged and unscored |
 | J1-R5 | Ratification of v2.1 and current status of earlier entries — approved (Devansh, Medha). Detailed entry below | Remove ambiguity between proposed v2.0 rows and the approved v2.1 baseline |
 
 ## Open decisions and blockers
@@ -176,9 +177,9 @@ Append a new entry, never silently rewrite history:
 - **Open item: C4 *k*.** J1-R8 left the choice of 12 (J1-R6) or 5 (J1-R6-M) to a joint decision. No choice is recorded. `experiments/config.py` keeps k = 12 until Medha and Devansh record the choice here. This is a scoring-time setting only, so it doesn't affect the blind data.
 - **G1 clearance conditions — all must hold before `data/main/GATE_APPROVED` is created:**
   - (a) *k* recorded — **met by J1-R10 (k = 12)**
-  - (b) analysis 41bbb63 (|score| ranking + H2 scope in PREREGISTRATION.md §3; supersedes the original reference to its parent a83621d, per J1-R10) merged to main via a reviewed PR — **not yet met**
+  - (b) analysis 41bbb63 (|score| ranking + H2 scope in PREREGISTRATION.md §3; supersedes the original reference to its parent a83621d, per J1-R10) merged to main via a reviewed PR — **met by J1-R11 (PR #4)**
   - (c) Medha confirms this J1-R9 list — **met by J1-R10**
-  - (d) GO recorded in the Friday checkpoint below — **not yet met**
+  - (d) GO recorded in the Friday checkpoint below — **met by J1-R11**
 - Devansh approval: Approved
 - Medha approval: Approved, as reported by Devansh (pending her confirmation of the list in item c)
 - Status: approved; G1 not cleared
@@ -198,6 +199,28 @@ Append a new entry, never silently rewrite history:
 - Status: approved; G1 not cleared ((b) and (d) still outstanding)
 - Next action / owner: Medha opens the analysis PR for 41bbb63 into main; both review it and merge it (b). Both record the GO in the Friday checkpoint (d). Only then does Devansh merge main into experiment and create `data/main/GATE_APPROVED`.
 
+### J1-R11 — Pre-scoring verification and joint approval of the frozen protocol (G1 GO)
+
+- ID / date and time (IST): J1-R11 / 11 December 2026, about 22:50
+- Verification at `a340f67`: main, analysis and experiment all point to the same commit. Checked before any main scoring:
+  1. **All J1-R9 amendments are implemented.**
+     - Item 1, H2 scope: `analysis/stats.py` has `H2_CONDITIONS = ("C1", "C4")`, with C2/C3 reported as descriptive structural zeros and Holm over {H1, H2a, H2b}. PREREGISTRATION.md §3/§5 and manuscript §3.5 match.
+     - Item 2, |review_score| ranking: matched coverage uses `np.abs`.
+     - Items 3 and 4, one-directional evidence and possible-null disclosures: in PREREGISTRATION.md and manuscript §3.5.
+     - Item 5, line endings: `.gitattributes` has `data/** -text`.
+     - Also present: deviations D-1..D-3 (PREREGISTRATION.md §8, manuscript §3.6) and a manifest check enforcing cfg-1.2 and k = 12. `experiments/config.py` has `C4_K_EVENTS = 12`.
+     - Analysis commit 41bbb63 reached main via PR #4 (merged 22:38 IST by Medha); main was merged into experiment via PR #5 (22:41 IST). Neither PR has a review recorded on GitHub; Devansh reports that both teammates reviewed them during their joint sync. No analysis/, paper/ or results/ file changed after 41bbb63, and no experiments/ or data/ file changed after 8f4371c.
+  2. **Experimental and statistical tests pass.** `experiments/test_attribution.py`: 12/12 OK (system Python, as in reproduce.sh). `analysis/test_stats.py`: 11/11 PASS (.venv), on synthetic fixtures only.
+  3. **Main dataset unchanged and unscored.** `data/CHECKSUMS.sha256`: 7/7 OK, including `data/main/sessions.jsonl` (7211ee19…). `data/main` contains only BLIND.md and sessions.jsonl. No data/ file has changed since 175f844. `GATE_APPROVED` is absent, and `build_handoff.py --split main` still refuses to run.
+  4. **Both agree to proceed with the frozen protocol:** v2.1 as amended by J1-R6/R7/R8/R9/R10, cfg-1.2, k = 12, pre-registered analysis at a340f67. Neither the generator nor the scoring rules may change after main data are seen; any deviation is logged here and labelled post hoc.
+- Decision: **G1 GO**. This fulfils J1-R9 (d) and replaces Medha's earlier conditional GO. All J1-R9 clearance conditions (a)–(d) are now met.
+- Alternatives considered / limitations: REDUCE SCOPE / STOP were not needed, since every gate criterion is met. Results remain conditional on the simulator's assumed timing distributions (J1-R6). Dual-device computation: NO (C7; the main run takes about 55 min on the Mac M3).
+- Impacted files and protocol version: DECISIONS.md only. No code or data changes.
+- Devansh approval: Approved
+- Medha approval: Approved (reported by Devansh after their joint synchronization, 11 Dec, about 22:50 IST)
+- Status: approved; **G1 cleared**
+- Next action / owner: Devansh creates `data/main/GATE_APPROVED`, then scores the main split and hands off with the manifest (D-F7). This is a separate step, not taken in this entry. Medha then runs the pre-registered analysis with `--manifest`.
+
 ## Synchronization rule
 
 Both save and commit their own work, review changes to shared files, and merge approved updates to main via pull requests. Before starting a dependent task, fetch and integrate the approved main changes into the assigned working branch, then reread this log. Do not auto-merge, force push, overwrite uncommitted work, or allow an assistant to resolve ambiguous scientific conflicts unilaterally. Share the commit ID and handoff status in the team chat.
@@ -214,6 +237,12 @@ Friday gate: proceed only if the organizer permits the intended work, labels are
   - **Not met:** criteria fixed (J1-R8/J1-R9 approved; *k* still open); analysis fix merged to main; GO recorded. See J1-R9 (a)–(d).
 - Gate outcome (updated about 22:15 IST): **G1 not yet cleared.** J1-R6/R7/R8 approved as amended by J1-R9. Remaining clearance conditions: J1-R9 (a)–(d). Main data still blind and unscored (sha256 verified 7211ee19…); scorer locked.
 - Gate status update (about 22:35 IST, J1-R10): (a) *k* = 12 recorded and (c) J1-R9 confirmed by Medha are met. Still outstanding: (b) analysis 41bbb63 merged to main via a reviewed PR, and (d) GO recorded here. Medha has given a conditional GO verbally; it isn't recorded as the final GO. **G1 not yet cleared.** `data/main/GATE_APPROVED` not created; main split blind and unscored.
+- Gate outcome (about 22:50 IST, J1-R11): **GO — G1 cleared.** Devansh and Medha jointly approved proceeding with the frozen protocol (v2.1 + J1-R6..J1-R10, cfg-1.2, k = 12). Checked first:
+  - J1-R9 amendments implemented and merged to main (PR #4, #5)
+  - tests pass (12/12 experiment, 11/11 analysis)
+  - main data unchanged (sha256 7211ee19… OK) and unscored
+  
+  `GATE_APPROVED` not yet created; scoring is the next, separate step.
 - Dual-device computation (yes/no, why, permitted assignment, environment comparison; measurement stays on Mac M3): proposed NO; the main run takes about 55 minutes on one device
 - Friday validated handoff version and status: pending
 - Outstanding work for Saturday: pending
