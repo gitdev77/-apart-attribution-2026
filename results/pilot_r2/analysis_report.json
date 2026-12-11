@@ -1,0 +1,122 @@
+{
+  "input": "data/pilot_r2/handoff.csv",
+  "manifest_version": "pilot_r2 cfg-1.2 sha256:9eda5ed9",
+  "split": [
+    "pilot"
+  ],
+  "provenance": [
+    "synthetic"
+  ],
+  "rows": 280,
+  "sessions": 10,
+  "pairs": 5,
+  "acceptance_issues": [],
+  "table": "table_metrics.csv",
+  "H1": {
+    "C1": {
+      "statistic": -0.2,
+      "p": 0.3200679932006799,
+      "n_perm": 10000,
+      "undefined_perms": 0,
+      "risk_evidence": 0.2,
+      "risk_timing": 0.4,
+      "matched_A": 5,
+      "ci95": [
+        -0.75,
+        0.0
+      ],
+      "boot_undefined": 3
+    },
+    "C2": {
+      "statistic": null,
+      "risk_evidence": null,
+      "risk_timing": null,
+      "matched_A": 0,
+      "note": "descriptive only (not part of the confirmatory family)"
+    },
+    "C3": {
+      "statistic": null,
+      "risk_evidence": null,
+      "risk_timing": null,
+      "matched_A": 0,
+      "note": "descriptive only (not part of the confirmatory family)"
+    },
+    "C4": {
+      "statistic": -0.5,
+      "risk_evidence": 0.0,
+      "risk_timing": 0.5,
+      "matched_A": 2,
+      "note": "descriptive only (not part of the confirmatory family)"
+    }
+  },
+  "H2": {
+    "n_sessions": 10,
+    "H2a_coverage": {
+      "statistic": 0.041875,
+      "p": 0.005099490050994901
+    },
+    "H2b_risk": {
+      "statistic": 0.010000000000000002,
+      "p": 0.9892010798920108,
+      "note": null
+    }
+  },
+  "random_abstention_reference": {
+    "C1": {
+      "target_A": 5,
+      "expected_risk": 0.2,
+      "interval95": [
+        0.0,
+        0.4
+      ]
+    },
+    "C2": {
+      "target_A": 0,
+      "expected_risk": null,
+      "interval95": [
+        null,
+        null
+      ]
+    },
+    "C3": {
+      "target_A": 0,
+      "expected_risk": null,
+      "interval95": [
+        null,
+        null
+      ]
+    },
+    "C4": {
+      "target_A": 2,
+      "expected_risk": 0.3,
+      "interval95": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "holm": {
+    "H2a": {
+      "p": 0.005099490050994901,
+      "p_holm": 0.015298470152984703,
+      "reject": true
+    },
+    "H1": {
+      "p": 0.3200679932006799,
+      "p_holm": 0.6401359864013598,
+      "reject": false
+    },
+    "H2b": {
+      "p": 0.9892010798920108,
+      "p_holm": 0.9892010798920108,
+      "reject": false
+    }
+  },
+  "settings": {
+    "alpha": 0.05,
+    "n_perm": 10000,
+    "n_boot": 5000,
+    "seed": 20261211,
+    "primary_condition": "C1"
+  }
+}

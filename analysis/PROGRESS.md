@@ -10,15 +10,16 @@ Format (MEDHA_TASKS.md): Task ID | status | document/commit version | verificati
 | M-F2 | **proposal ready, needs joint approval** | `analysis/PREREGISTRATION.md` §7 | Internally consistent with v2.1 text | **O9 approval (Devansh)** before the pilot | Review §7, especially the ⚑ generator requirement (benign off-tick harness events in both regimes) |
 | M-F3 | **done, pending ack of 2 ⚑ items** | `analysis/PREREGISTRATION.md` §1–6; `analysis/stats.py` | 7/7 self-tests pass on a FAKE fixture (`analysis/test_stats.py`); no real data used | Ack: H2 split into H2a/H2b (Holm over 3); `forced` = evidence rule with abstain→no_intervention | Handoff must include all 7 method_id values per contract; include `review_score` for timing_only |
 | M-F4 | **in progress** | `paper/SOURCE_NOTES.md`, `paper/manuscript.md` v0.1 | 9 references checked on abstract pages; 3 pre-sprint claims corrected (see below) | O8 organiser question still to post | Generator description for Methods §3.1 |
-| M-F5–F7 | pending | — | — | Wait for pilot / gate / handoff | — |
+| M-F5 pilot review | **done, gate decision pending (Medha)** | main @ 8528cbe; `results/pilot_r2/PILOT_VALIDATION.md` | Checksums match committed blobs (local CRLF only); acceptance checks pass; all 24 metric cells match Devansh's packet; matched-coverage ranking fixed to \|score\| + regression test (8/8 pass) | Approve J1-R6/J1-R7; decide H2 → C1 vs C4 before GATE_APPROVED; record blind-main-before-gate deviation | `.gitattributes` with `data/** -text`; do not create GATE_APPROVED until H2 scope is agreed |
+| M-F6–F7 | pending | — | — | Gate | — |
 
 ### Corrections from reference verification (affect earlier notes, not v2.1)
 - *Signals in the Noise* (arXiv:2606.20610) is an OSINT/expert-interview paper; it does **not** propose timing as an attribution signal.
 - *The Moltbook Illusion*: "~82% of authors excluded" and "no ground truth" are not in the abstract (it reports validation by a natural experiment). Not cited until checked in full text.
 - *Known By Their Actions*: abstract says "up to 96% F1", not macro-F1.
 
-### Proposed DECISIONS.md entry (for joint approval; Medha does not edit the shared log alone)
-- ID: J1-R6 / 11 Dec 2026
+### Earlier draft entry: SUPERSEDED by Devansh's J1-R6/J1-R7 in DECISIONS.md (kept for history)
+- Draft ID (not used): M-draft-1 / 11 Dec 2026
 - Proposal: freeze O9 per `analysis/PREREGISTRATION.md` §7 (window, evidence rule v1, timing-only v1 with review_score, k rule, pilot ≤ 3 pairs / main ≥ 20 pairs target); H2 split into H2a/H2b with Holm over three tests; `forced` defined as evidence rule with abstentions set to no_intervention.
 - Alternatives: H2 as one combined statistic (rejected: mixes two quantities); forced = fall back to timing-only (rejected: conflates two methods).
 - Impacted: PREREGISTRATION.md, stats.py, manuscript Methods.

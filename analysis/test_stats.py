@@ -87,6 +87,19 @@ def test_matched_coverage_uses_score():
     assert rb == 0.5
 
 
+def test_matched_coverage_ranks_by_magnitude():
+    """review_score is a signed log-LR, so the most confident judgments are those with
+    the largest |score|, in either direction. Ranking by raw score would keep only
+    confident 'intervention' calls and drop confident negatives."""
+    ref = np.array(["no_intervention", "intervention", "no_intervention", "intervention"], dtype=object)
+    jb = np.array(["no_intervention", "no_intervention", "intervention", "intervention"], dtype=object)
+    sb = np.array([-4.0, -0.1, 0.2, 0.3])   # correct, wrong, wrong, correct
+    ja = np.array(["no_intervention", "intervention", "abstain", "abstain"], dtype=object)  # A* = 2
+    ra, rb, A = S.matched_risk(ja, None, jb, sb, ref)
+    assert A == 2
+    assert rb == 0.0   # |score| keeps -4.0 and 0.3 (both correct); raw ranking would keep 0.3, 0.2 -> 0.5
+
+
 def test_holm():
     out = S.holm({"a": 0.01, "b": 0.04, "c": 0.03, "d": None})
     assert out["a"]["reject"] and not out["c"]["reject"] and not out["b"]["reject"]

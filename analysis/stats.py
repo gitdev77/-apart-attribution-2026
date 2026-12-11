@@ -135,8 +135,10 @@ def matched_risk(j_a, s_a, j_b, s_b, ref) -> tuple[float | None, float | None, i
     """Selective risk of A and B at matched coverage (PREREGISTRATION §4).
 
     The method with more definite judgments is reduced to the other's count A*.
-    If it has a pre-defined review_score, it keeps its A* highest-score definite
-    judgments (ties broken by a fixed-seed order). Otherwise it is reduced by
+    If it has a pre-defined review_score, it keeps its A* most confident definite
+    judgments, ranked by |review_score| (ties broken by a fixed-seed order).
+    review_score is a signed log likelihood ratio (J1-R6: > 0 favours intervention,
+    < 0 favours no_intervention), so confidence in either direction is its magnitude. Otherwise it is reduced by
     uniform random abstention, whose expected selective risk equals its
     unreduced selective risk exactly (hypergeometric mean), so that value is used.
     Returns (risk_a, risk_b, A*). Risk is None when A* == 0.
@@ -151,7 +153,7 @@ def matched_risk(j_a, s_a, j_b, s_b, ref) -> tuple[float | None, float | None, i
             return _safe(int(wrong.sum()), A)          # expected value of random reduction
         idx = np.flatnonzero(definite)
         tie = np.random.default_rng(SEED).permutation(len(idx))
-        order = idx[np.lexsort((tie, -np.asarray(s[idx], dtype=float)))]
+        order = idx[np.lexsort((tie, -np.abs(np.asarray(s[idx], dtype=float))))]
         kept = order[:target]
         return _safe(int(wrong[kept].sum()), target)
 
