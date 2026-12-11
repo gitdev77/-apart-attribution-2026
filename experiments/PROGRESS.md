@@ -11,7 +11,9 @@ Format: Task ID | status | commit/file version | checks passed | blockers | what
 | D-F3 generator | DONE | a4bf98e | 11 → 12 unit tests pass; key-level leakage assertion on every view | Sealed, benign, local only. Virtual clock; wall-clock latency logged for provenance only. |
 | D-F4 pilot round 1 | DONE, failed manipulation check | data/pilot_r1 (cfg-1.1) | Acceptance checks pass | Operator uptake 0/6; rule reply-target bug; SLA confound. See data/pilot_r1/NOTE.md. |
 | D-F4 pilot round 2 | DONE | data/pilot_r2 (cfg-1.2), ab88d66 | Acceptance checks pass; operator uptake 6/7 | Gate packet below. |
-| D-F5 joint gate | **BLOCKED on Medha** | — | — | Decide GO / REDUCE SCOPE / STOP, and J1-R6/J1-R7. |
+| D-F5 joint gate | **BLOCKED on Medha (22:10)** | main @ 8528cbe + J1-R8 | Readiness checklist in DECISIONS.md; everything met except "criteria fixed" and "both approve" | Two parallel O9 proposals. Her v1 rules are constant classifiers on this generator (10/10 on pilot 2). Reconciliation J1-R8 needs her approval, including k (12 or 5) and abs(review_score) ranking in stats.py. |
+| Integration check | DONE (22:05) | .venv (numpy 2.4.5, pandas 3.0.3, scipy 1.17.1, matplotlib 3.10.9; pinned to Medha's ASUS) | analysis/test_stats.py passes on the Mac; stats.py on data/pilot_r2/handoff.csv gives 0 acceptance issues | Pilot outputs written to scratch only, not results/. The analysis venv is separate from the generator's system Python (measurement env unchanged). |
+| Methods input for Medha | DONE | experiments/METHODS_NOTES.md | Values copied from config.py cfg-1.2 | For manuscript §3.1. |
 | D-F6 main data | GENERATED, BLIND (19:05) | data/main (cfg-1.2), 40 pairs; sha256 7211ee19… | 80/80 sessions, 1798/1798 parsed; not scored | `build_handoff.py --split main` refuses to run until `data/main/GATE_APPROVED` exists. If the gate changes the harness or says STOP, discard data/main. |
 | D-F7 handoff | PENDING gate | — | — | Scoring plus manifest takes under 1 minute after GO. |
 
