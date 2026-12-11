@@ -52,6 +52,9 @@ def main():
     args = ap.parse_args()
     ddir = os.path.join(ROOT, args.data_dir or os.path.join("data", args.split))
     rel = os.path.relpath(ddir, ROOT)
+    if args.split == "main" and not os.path.exists(os.path.join(ddir, "GATE_APPROVED")):
+        sys.exit("Refusing to score main data: joint gate not recorded. Create data/main/GATE_APPROVED "
+                 "(gate decision, approvers, config version) only after GO in DECISIONS.md.")
     src = os.path.join(ddir, "sessions.jsonl")
     with open(src) as f:
         header = json.loads(f.readline())

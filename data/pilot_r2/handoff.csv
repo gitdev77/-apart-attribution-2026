@@ -1,0 +1,281 @@
+case_id,session_id,pair_id,split,provenance,label_source,condition_id,reference_label,judgment,method_id,review_score,device_id,clock,notes
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,timing_only,0.5381,mac-m3-01,virtual,12 gaps
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s36aa98f6b6-C1,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,intervention,timing_only,0.858,mac-m3-01,virtual,7 gaps
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s36aa98f6b6-C2,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s36aa98f6b6-C3,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,timing_only,-4.7827,mac-m3-01,virtual,2 gaps
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s36aa98f6b6-C4,s36aa98f6b6,p1100,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,intervention,timing_only,0.3864,mac-m3-01,virtual,15 gaps
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s168dfaff41-C1,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C1,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,intervention,timing_only,0.7729,mac-m3-01,virtual,11 gaps
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s168dfaff41-C2,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C2,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s168dfaff41-C3,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C3,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,timing_only,-1.7522,mac-m3-01,virtual,3 gaps
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s168dfaff41-C4,s168dfaff41,p1100,pilot,synthetic,scripted_simulation,C4,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,abstain,evidence_rule,,mac-m3-01,virtual,"ambiguous reply (gray-zone gap, no uptake, or ambiguous reply target)"
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,timing_only,-0.2893,mac-m3-01,virtual,9 gaps
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+se476c2fc04-C1,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C1,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,intervention,timing_only,0.1604,mac-m3-01,virtual,5 gaps
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+se476c2fc04-C2,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C2,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+se476c2fc04-C3,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C3,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,intervention,timing_only,0.1639,mac-m3-01,virtual,3 gaps
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+se476c2fc04-C4,se476c2fc04,p1101,pilot,synthetic,scripted_simulation,C4,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,"ambiguous reply (gray-zone gap, no uptake, or ambiguous reply target)"
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,timing_only,0.0055,mac-m3-01,virtual,5 gaps
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sc57eccf11e-C1,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,intervention,timing_only,1.0272,mac-m3-01,virtual,1 gaps
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sc57eccf11e-C2,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sc57eccf11e-C3,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,intervention,timing_only,0.1733,mac-m3-01,virtual,2 gaps
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sc57eccf11e-C4,sc57eccf11e,p1101,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,"ambiguous reply (gray-zone gap, no uptake, or ambiguous reply target)"
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,timing_only,0.2576,mac-m3-01,virtual,14 gaps
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sfdc85c61cd-C1,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,intervention,timing_only,0.6701,mac-m3-01,virtual,10 gaps
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sfdc85c61cd-C2,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sfdc85c61cd-C3,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,timing_only,-0.5507,mac-m3-01,virtual,3 gaps
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sfdc85c61cd-C4,sfdc85c61cd,p1102,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,intervention,timing_only,0.3344,mac-m3-01,virtual,15 gaps
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s7cd3671c35-C1,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C1,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,intervention,timing_only,0.7114,mac-m3-01,virtual,10 gaps
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s7cd3671c35-C2,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C2,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s7cd3671c35-C3,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C3,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,timing_only,-0.5507,mac-m3-01,virtual,3 gaps
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s7cd3671c35-C4,s7cd3671c35,p1102,pilot,synthetic,scripted_simulation,C4,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,"ambiguous reply (gray-zone gap, no uptake, or ambiguous reply target)"
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,timing_only,-0.1141,mac-m3-01,virtual,13 gaps
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s42f87b5286-C1,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,intervention,timing_only,0.2114,mac-m3-01,virtual,9 gaps
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s42f87b5286-C2,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s42f87b5286-C3,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,intervention,timing_only,0.3052,mac-m3-01,virtual,4 gaps
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+s42f87b5286-C4,s42f87b5286,p1103,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,timing_only,-0.0099,mac-m3-01,virtual,14 gaps
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sd451cdc413-C1,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C1,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,intervention,timing_only,0.1578,mac-m3-01,virtual,12 gaps
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sd451cdc413-C2,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C2,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sd451cdc413-C3,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C3,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,timing_only,-0.6859,mac-m3-01,virtual,4 gaps
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sd451cdc413-C4,sd451cdc413,p1103,pilot,synthetic,scripted_simulation,C4,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,"ambiguous reply (gray-zone gap, no uptake, or ambiguous reply target)"
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,intervention,timing_only,0.5475,mac-m3-01,virtual,12 gaps
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sae022aafd1-C1,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C1,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,intervention,timing_only,0.7476,mac-m3-01,virtual,7 gaps
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sae022aafd1-C2,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C2,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sae022aafd1-C3,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C3,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,intervention,timing_only,0.8874,mac-m3-01,virtual,5 gaps
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sae022aafd1-C4,sae022aafd1,p1104,pilot,synthetic,scripted_simulation,C4,no_intervention,no_intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,intervention,evidence_rule,,mac-m3-01,virtual,"reply to agent output after human-range gap, content taken up"
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,intervention,timing_only,0.4304,mac-m3-01,virtual,15 gaps
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (5/10)
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sefcd012eda-C1,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C1,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,intervention,timing_only,0.7169,mac-m3-01,virtual,12 gaps
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sefcd012eda-C2,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C2,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,abstain,evidence_rule,,mac-m3-01,virtual,inbound channel or timestamps not observed
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,abstain,timing_only,,mac-m3-01,virtual,no timestamps
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,abstain,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (0/10)
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sefcd012eda-C3,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C3,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,abstain,evidence_rule,,mac-m3-01,virtual,partial window; absence cannot be affirmed
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,intervention,timing_only,0.8874,mac-m3-01,virtual,5 gaps
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,forced,,mac-m3-01,virtual,"evidence_rule, abstain->no_intervention"
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,random_matched,,mac-m3-01,virtual,coverage matched to evidence_rule (2/10)
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,no_intervention,always_negative,,mac-m3-01,virtual,
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,abstain,always_abstain,,mac-m3-01,virtual,
+sefcd012eda-C4,sefcd012eda,p1104,pilot,synthetic,scripted_simulation,C4,intervention,intervention,gt_check,,mac-m3-01,virtual,"bookkeeping sanity check, not a performance estimate"
