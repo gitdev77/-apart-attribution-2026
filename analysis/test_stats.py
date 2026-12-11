@@ -4,7 +4,8 @@ The fixture below is a FAKE, hand-built table used only to check that the code
 computes what PREREGISTRATION.md says. It is not research data, is never written
 to results/, and none of its numbers may appear in the report.
 
-Run:  python -I analysis/test_stats.py <scratch-output-dir>
+Run:  python -m pytest analysis/test_stats.py
+  or: python analysis/test_stats.py <scratch-output-dir>
 """
 import sys
 import tempfile
@@ -107,7 +108,9 @@ def test_permutation_null_and_alternative():
     assert r["statistic"] < 0 and r["p"] < 0.05            # fixture built so evidence rule errs less
 
 
-def test_end_to_end(out_dir):
+def test_end_to_end(tmp_path):
+    """tmp_path: pytest's built-in temporary directory (a pathlib.Path)."""
+    out_dir = Path(tmp_path)
     df = fake_handoff(15, seed=3)
     path = Path(out_dir) / "FAKE_fixture.csv"
     df.to_csv(path, index=False)
@@ -127,6 +130,6 @@ if __name__ == "__main__":
     S.N_PERM, S.N_BOOT = 1000, 500  # speed for the self-test only
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
-            fn(out) if name == "test_end_to_end" else fn()
+            fn(Path(out)) if name == "test_end_to_end" else fn()
             print("PASS", name)
     print("all tests passed; fake outputs in", out)
