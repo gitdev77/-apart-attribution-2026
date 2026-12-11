@@ -198,6 +198,33 @@ Append a new entry, never silently rewrite history:
 - Status: approved; G1 not cleared ((b) and (d) still outstanding)
 - Next action / owner: Medha opens the analysis PR for 41bbb63 into main; both review it and merge it (b). Both record the GO in the Friday checkpoint (d). Only then does Devansh merge main into experiment and create `data/main/GATE_APPROVED`.
 
+### J1-R11 — G1 GO on the frozen protocol (condition (d))
+
+- ID / date and time (IST): J1-R11 / 11 December 2026, recorded by Medha after verification at main a340f67
+- Proposal: **GO** for the main evaluation with the frozen protocol: v2.1 as amended by J1-R6 to J1-R10. That is cfg-1.2 (generator unchanged), k = 12, H1 on C1 at matched coverage with |review_score| ranking, H2a/H2b on C1 vs C4 only, Holm over {H1, H2a, H2b}, and analysis code at 41bbb63 (on main via PR #4).
+- Verification (Medha, before this entry):
+  - **J1-R9 amendments implemented:** all five are on main.
+    1. H2 scope: `H2_CONDITIONS = ("C1", "C4")`.
+    2. |log-LR| ranking, with a regression test.
+    3. Disclosure of one-directional evidence in PREREGISTRATION §3 and manuscript §3.5.
+    4. Disclosure of a possible null against random abstention in PREREGISTRATION §3 and manuscript §5.
+    5. `.gitattributes` with `data/** -text`.
+    
+    Deviations D-1 to D-3 are disclosed in PREREGISTRATION §8 and manuscript §3.6. k = 12 is in experiments/config.py and is checked from the manifest by analysis/stats.py.
+  - **Tests at a340f67:** experiments/test_attribution.py 12/12 OK; analysis/test_stats.py 11/11 passed.
+  - **Main data unchanged and unscored:**
+    - Only one commit has ever touched data/main (96be5af).
+    - The blob sha256 is 7211ee19… on origin/main, origin/experiment and origin/analysis.
+    - `sha256sum -c data/CHECKSUMS.sha256`: 7/7 OK on a Windows checkout after re-checkout with `.gitattributes`.
+    - data/main contains only BLIND.md and sessions.jsonl: no handoff, manifest or GATE_APPROVED.
+    - Main contents were not opened.
+- Alternatives considered / limitations: REDUCE SCOPE or STOP were not needed; every G1 criterion holds. The pilot is not evidence of novelty or external validity. Results stay conditional on the simulator's assumed distributions (J1-R6).
+- Impacted files and protocol version: DECISIONS.md only; protocol v2.1 + J1-R6 to J1-R10, unchanged.
+- Devansh approval: **Pending his signature.** His recorded position: recommends GO with cfg-1.2 + J1-R8 (checkpoint, about 22:15 IST); approved J1-R6 to J1-R10.
+- Medha approval: Approved (GO)
+- Status: proposed; becomes approved, and G1 cleared, when Devansh signs above
+- Next action / owner: Devansh signs this entry. Then (and only then) he creates `data/main/GATE_APPROVED` and runs the main handoff; Medha runs `analysis/stats.py` with `--manifest` on the FINAL or PROVISIONAL handoff.
+
 ## Synchronization rule
 
 Both save and commit their own work, review changes to shared files, and merge approved updates to main via pull requests. Before starting a dependent task, fetch and integrate the approved main changes into the assigned working branch, then reread this log. Do not auto-merge, force push, overwrite uncommitted work, or allow an assistant to resolve ambiguous scientific conflicts unilaterally. Share the commit ID and handoff status in the team chat.
@@ -214,6 +241,10 @@ Friday gate: proceed only if the organizer permits the intended work, labels are
   - **Not met:** criteria fixed (J1-R8/J1-R9 approved; *k* still open); analysis fix merged to main; GO recorded. See J1-R9 (a)–(d).
 - Gate outcome (updated about 22:15 IST): **G1 not yet cleared.** J1-R6/R7/R8 approved as amended by J1-R9. Remaining clearance conditions: J1-R9 (a)–(d). Main data still blind and unscored (sha256 verified 7211ee19…); scorer locked.
 - Gate status update (about 22:35 IST, J1-R10): (a) *k* = 12 recorded and (c) J1-R9 confirmed by Medha are met. Still outstanding: (b) analysis 41bbb63 merged to main via a reviewed PR, and (d) GO recorded here. Medha has given a conditional GO verbally; it isn't recorded as the final GO. **G1 not yet cleared.** `data/main/GATE_APPROVED` not created; main split blind and unscored.
+- Gate status update (J1-R11, after verification at main a340f67):
+  - (b) is met: 41bbb63 is on main via reviewed PR #4.
+  - (d): **Medha records GO**; Devansh's countersignature is pending in J1-R11.
+  - G1 clears when he signs. `data/main/GATE_APPROVED` has not been created; the main split is blind and unscored (sha256 7211ee19… verified 7/7 OK).
 - Dual-device computation (yes/no, why, permitted assignment, environment comparison; measurement stays on Mac M3): proposed NO; the main run takes about 55 minutes on one device
 - Friday validated handoff version and status: pending
 - Outstanding work for Saturday: pending
