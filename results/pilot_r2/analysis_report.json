@@ -1,0 +1,167 @@
+{
+  "input": "data/pilot_r2/handoff.csv",
+  "manifest_version": "pilot_r2 cfg-1.2 sha256:9eda5ed9",
+  "split": [
+    "pilot"
+  ],
+  "provenance": [
+    "synthetic"
+  ],
+  "rows": 280,
+  "sessions": 10,
+  "pairs": 5,
+  "manifest_check": {
+    "manifest": "data/pilot_r2/manifest.json",
+    "manifest_sha256": "9eda5ed914871957d23fce17ee9b16f146822f19fae32f47652ac21a34b7a9b8",
+    "handoff_sha256": "9eda5ed914871957d23fce17ee9b16f146822f19fae32f47652ac21a34b7a9b8",
+    "config": "cfg-1.2",
+    "status": "PILOT",
+    "c4_k": 12
+  },
+  "acceptance_issues": [],
+  "table": "table_metrics.csv",
+  "H1": {
+    "C1": {
+      "statistic": -0.2,
+      "p": 0.3200679932006799,
+      "n_perm": 10000,
+      "undefined_perms": 0,
+      "risk_evidence": 0.2,
+      "risk_timing": 0.4,
+      "matched_A": 5,
+      "ci95": [
+        -0.75,
+        0.0
+      ],
+      "boot_undefined": 3
+    },
+    "C2": {
+      "statistic": null,
+      "risk_evidence": null,
+      "risk_timing": null,
+      "matched_A": 0,
+      "note": "descriptive only (not part of the confirmatory family)"
+    },
+    "C3": {
+      "statistic": null,
+      "risk_evidence": null,
+      "risk_timing": null,
+      "matched_A": 0,
+      "note": "descriptive only (not part of the confirmatory family)"
+    },
+    "C4": {
+      "statistic": -0.5,
+      "risk_evidence": 0.0,
+      "risk_timing": 0.5,
+      "matched_A": 2,
+      "note": "descriptive only (not part of the confirmatory family)"
+    }
+  },
+  "H2": {
+    "n_sessions": 10,
+    "conditions": [
+      "C1",
+      "C4"
+    ],
+    "H2a_coverage": {
+      "statistic": 0.3,
+      "p": 0.2435756424357564,
+      "n_perm": 10000,
+      "ci95": [
+        0.09999999999999998,
+        0.5
+      ],
+      "boot_undefined": 0
+    },
+    "H2b_risk": {
+      "statistic": 0.2,
+      "p": 1.0,
+      "n_perm": 10000,
+      "undefined_perms": 0,
+      "ci95": [
+        0.0,
+        0.42857142857142855
+      ],
+      "boot_undefined": 413
+    }
+  },
+  "random_abstention_reference": {
+    "C1": {
+      "target_A": 5,
+      "expected_risk": 0.2,
+      "interval95": [
+        0.0,
+        0.4
+      ]
+    },
+    "C2": {
+      "target_A": 0,
+      "expected_risk": null,
+      "interval95": [
+        null,
+        null
+      ]
+    },
+    "C3": {
+      "target_A": 0,
+      "expected_risk": null,
+      "interval95": [
+        null,
+        null
+      ]
+    },
+    "C4": {
+      "target_A": 2,
+      "expected_risk": 0.3,
+      "interval95": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "holm": {
+    "H2a": {
+      "p": 0.2435756424357564,
+      "p_holm": 0.7307269273072692,
+      "reject": false
+    },
+    "H1": {
+      "p": 0.3200679932006799,
+      "p_holm": 0.7307269273072692,
+      "reject": false
+    },
+    "H2b": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "reject": false
+    }
+  },
+  "descriptive_structural_zero": {
+    "C2": {
+      "coverage": 0.0,
+      "expected": "0 by construction (J1-R6)"
+    },
+    "C3": {
+      "coverage": 0.0,
+      "expected": "0 by construction (J1-R6)"
+    }
+  },
+  "settings": {
+    "alpha": 0.05,
+    "n_perm": 10000,
+    "n_boot": 5000,
+    "seed": 20261211,
+    "primary_condition": "C1",
+    "h2_conditions": [
+      "C1",
+      "C4"
+    ],
+    "holm_family": [
+      "H1",
+      "H2a",
+      "H2b"
+    ],
+    "expected_config": "cfg-1.2",
+    "expected_c4_k": 12
+  }
+}
