@@ -29,6 +29,8 @@ The harness is the same in both regimes. It wakes the agent on scheduler ticks (
 
 ## Reproduce
 
+Quick check: `bash experiments/reproduce.sh` (add `--regen` to also regenerate pilot round 2 and diff it). Environment: `ENVIRONMENT.md`. Step by step:
+
 ```bash
 ollama pull qwen2.5:1.5b                      # model used: qwen2.5:1.5b (id 65ec06548149)
 python3 -m unittest experiments/test_attribution.py
