@@ -48,3 +48,11 @@ These numbers are for feasibility only. n = 10 has no inferential value, and non
 - (c) recording the item 4.6 deviation.
 
 Dual-device computation: not needed (agree with Devansh).
+
+## Addendum: re-run under the J1-R9 analysis plan (11 Dec 2026, IST, before main scoring)
+`analysis_report.json` in this folder was regenerated with the updated `stats.py`, with `--manifest` checks enabled: sha256 matches, config cfg-1.2, C4 k = 12, 0 acceptance issues. Sections 1–5 above are the original record and are unchanged. Still PILOT: no finding.
+- H2 is now C1 vs C4 only (item 4.2 adopted, J1-R9):
+  - H2a coverage difference 0.30, 95% CI [0.10, 0.50], p = 0.24. Previously p = 0.005 across C1–C4, an artefact of C2/C3 being 0 by construction.
+  - H2b risk difference 0.20, p = 1.0.
+- H1 is unchanged: −0.20 at A* = 5, p = 0.32.
+- C2/C3 evidence-rule coverage is 0.0, as J1-R6 expects (reported descriptively).

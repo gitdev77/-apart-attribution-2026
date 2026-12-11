@@ -9,7 +9,7 @@ It never edits the raw handoff: inputs are read-only and every derived number
 is written under results/. Requires only numpy, pandas, scipy, matplotlib.
 
 Usage:
-    python -I analysis/stats.py <handoff.csv> <manifest-version> [--out results/] [--split main]
+    python analysis/stats.py <handoff.csv> <manifest-version> --manifest <manifest.json> [--out results/] [--split main]
 """
 from __future__ import annotations
 
@@ -41,6 +41,10 @@ ALLOWED = {
 }
 CONDITIONS = ["C1", "C2", "C3", "C4"]
 PRIMARY_CONDITION = "C1"          # H1 is tested on the full record (PREREGISTRATION §3)
+H2_CONDITIONS = ("C1", "C4")      # J1-R9: H2a/H2b on C1 vs C4 only; C2/C3 descriptive
+STRUCTURAL_ZERO = ("C2", "C3")    # evidence-rule coverage is 0 by construction (J1-R6)
+EXPECTED_CONFIG = "cfg-1.2"       # J1-R7/J1-R9
+EXPECTED_C4_K = 12                # J1-R6 value, agreed for the main split (record in DECISIONS.md)
 ALPHA = 0.05
 N_PERM = 10_000
 N_BOOT = 5_000
@@ -208,48 +212,72 @@ def perm_test_h1(w: pd.DataFrame, n_perm=None, seed=SEED):
                 undefined_perms=undefined, risk_evidence=ra, risk_timing=rb, matched_A=A)
 
 
-def _h2_stats(J: np.ndarray, ref: np.ndarray):
-    """J: sessions x conditions judgments. Returns (coverage spread, risk spread)."""
-    cov, risk = [], []
-    for c in range(J.shape[1]):
-        m = selective_metrics(J[:, c], ref)
-        cov.append(m.coverage)
-        if m.selective_risk is not None:
-            risk.append(m.selective_risk)
-    t_cov = float(np.var(cov)) if cov else None
-    t_risk = float(np.var(risk)) if len(risk) >= 2 else None
-    return t_cov, t_risk
+def _h2_diffs(J: np.ndarray, ref: np.ndarray):
+    """J: sessions x 2 judgments (columns C1, C4). Returns (coverage C1 - C4,
+    selective risk C1 - C4); the risk difference is None if either A == 0."""
+    m1, m4 = selective_metrics(J[:, 0], ref), selective_metrics(J[:, 1], ref)
+    d_cov = None if m1.coverage is None or m4.coverage is None else m1.coverage - m4.coverage
+    d_risk = (None if m1.selective_risk is None or m4.selective_risk is None
+              else m1.selective_risk - m4.selective_risk)
+    return d_cov, d_risk
+
+
+def _h2_matrix(df: pd.DataFrame, method: str):
+    g = df[(df.method_id == method) & (df.reference_label != "unknown")]
+    J = g.pivot(index="session_id", columns="condition_id", values="judgment")
+    J = J.reindex(columns=list(H2_CONDITIONS)).dropna()
+    meta = g.drop_duplicates("session_id").set_index("session_id").loc[J.index, ["pair_id", "reference_label"]]
+    return J, meta
 
 
 def perm_test_h2(df: pd.DataFrame, method="evidence_rule", n_perm=None, seed=SEED):
-    """H2a (coverage) and H2b (selective risk) across C1-C4 for one method.
-    Statistic: variance across conditions. Null: within each session the four
-    record-view judgments are exchangeable; permute condition labels per session.
-    Only sessions observed in all four conditions are used."""
+    """H2a (coverage) and H2b (selective risk) of one method, C1 vs C4 only (J1-R9).
+
+    C2/C3 are excluded: the evidence rule's coverage there is structurally zero,
+    so a test including them would succeed by construction.
+    Statistic: difference C1 - C4. Null: within each session the two record-view
+    judgments are exchangeable, so each session's C1/C4 labels are swapped with
+    probability 1/2. Two-sided p. Only sessions observed in both conditions."""
     n_perm = n_perm or N_PERM
-    g = df[(df.method_id == method) & (df.reference_label != "unknown")]
-    J = g.pivot(index="session_id", columns="condition_id", values="judgment")
-    J = J.reindex(columns=CONDITIONS).dropna()
-    ref = g.drop_duplicates("session_id").set_index("session_id").loc[J.index, "reference_label"]
-    Jv, refv = J.to_numpy(dtype=object), ref.to_numpy(dtype=object)
-    obs_cov, obs_risk = _h2_stats(Jv, refv)
+    J, meta = _h2_matrix(df, method)
+    Jv, refv = J.to_numpy(dtype=object), meta.reference_label.to_numpy(dtype=object)
+    obs_cov, obs_risk = _h2_diffs(Jv, refv)
     rng = np.random.default_rng(seed + 1)
-    ext_c = ext_r = n_r = 0
+    ext_c = ext_r = n_c = n_r = 0
     for _ in range(n_perm):
-        P = np.array([row[rng.permutation(4)] for row in Jv], dtype=object)
-        tc, tr = _h2_stats(P, refv)
-        ext_c += tc >= obs_cov - 1e-12
+        flip = rng.random(len(Jv)) < 0.5
+        P = np.where(flip[:, None], Jv[:, ::-1], Jv)
+        tc, tr = _h2_diffs(P, refv)
+        if tc is not None and obs_cov is not None:
+            n_c += 1
+            ext_c += abs(tc) >= abs(obs_cov) - 1e-12
         if tr is not None and obs_risk is not None:
             n_r += 1
-            ext_r += tr >= obs_risk - 1e-12
-    return dict(
-        n_sessions=len(J),
-        H2a_coverage=dict(statistic=obs_cov, p=(ext_c + 1) / (n_perm + 1)),
-        H2b_risk=dict(statistic=obs_risk,
-                      p=None if obs_risk is None else (ext_r + 1) / (n_r + 1),
-                      note=None if obs_risk is not None else
-                      "fewer than two conditions with A>0: not testable"),
-    )
+            ext_r += abs(tr) >= abs(obs_risk) - 1e-12
+
+    def ci(idx):  # pair-level bootstrap CI of the difference
+        w = pd.DataFrame({"pair_id": meta.pair_id.to_numpy(), "c1": Jv[:, 0], "c4": Jv[:, 1],
+                          "ref": refv})
+        fn = lambda x: _h2_diffs(x[["c1", "c4"]].to_numpy(dtype=object),
+                                 x["ref"].to_numpy(dtype=object))[idx]
+        lo, hi, und = cluster_bootstrap(w, fn)
+        return [lo, hi], und
+
+    out = dict(n_sessions=len(J), conditions=list(H2_CONDITIONS))
+    if obs_cov is None:
+        out["H2a_coverage"] = dict(statistic=None, p=None, note="no eligible sessions: not testable")
+    else:
+        c, u = ci(0)
+        out["H2a_coverage"] = dict(statistic=obs_cov, p=(ext_c + 1) / (n_c + 1), n_perm=n_c,
+                                   ci95=c, boot_undefined=u)
+    if obs_risk is None:
+        out["H2b_risk"] = dict(statistic=None, p=None,
+                               note="A = 0 in C1 or C4: selective risk undefined, not testable")
+    else:
+        c, u = ci(1)
+        out["H2b_risk"] = dict(statistic=obs_risk, p=(ext_r + 1) / (n_r + 1), n_perm=n_r,
+                               undefined_perms=n_perm - n_r, ci95=c, boot_undefined=u)
+    return out
 
 
 def holm(pvals: dict[str, float | None], alpha=ALPHA) -> dict[str, dict]:
@@ -376,21 +404,56 @@ def plot_metrics(table: pd.DataFrame, path, provenance=()):
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- manifest
+def check_manifest(handoff_path: str, manifest_path: str) -> tuple[list[str], dict]:
+    """Verify the handoff against its manifest (DATA_CONTRACT §3): byte-exact sha256,
+    config version and C4 k. A checksum mismatch that disappears after line-ending
+    normalisation means a CRLF/LF checkout problem, not changed data; it is still an
+    acceptance issue (re-checkout data/ with .gitattributes `data/** -text`)."""
+    import hashlib
+    import re
+    issues: list[str] = []
+    man = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    raw = Path(handoff_path).read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    info = dict(manifest=str(manifest_path), manifest_sha256=man.get("sha256"), handoff_sha256=sha,
+                config=man.get("config"), status=man.get("status"))
+    if man.get("sha256") != sha:
+        variants = {"crlf->lf": raw.replace(b"\r\n", b"\n"),
+                    "lf->crlf": raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")}
+        hit = [k for k, v in variants.items() if hashlib.sha256(v).hexdigest() == man.get("sha256")]
+        issues.append("handoff sha256 does not match manifest" +
+                      (f" (matches after {hit[0]}: line-ending checkout problem; data unchanged)" if hit else ""))
+    if man.get("config") != EXPECTED_CONFIG:
+        issues.append(f"manifest config {man.get('config')!r} != {EXPECTED_CONFIG!r}")
+    m = re.search(r"k\s*=\s*(\d+)", str(man.get("conditions", {}).get("C4", "")))
+    info["c4_k"] = int(m.group(1)) if m else None
+    if info["c4_k"] != EXPECTED_C4_K:
+        issues.append(f"manifest C4 k = {info['c4_k']} != {EXPECTED_C4_K}")
+    return issues, info
+
+
 # ---------------------------------------------------------------- report
-def run(path: str, manifest_version: str, out: str = "results", split: str | None = None):
+def run(path: str, manifest_version: str, out: str = "results", split: str | None = None,
+        manifest: str | None = None):
     df = pd.read_csv(path, comment="#", dtype=str, keep_default_na=False, na_values=[""])
     if "review_score" in df:
         df["review_score"] = pd.to_numeric(df["review_score"], errors="coerce")
     if split:
         df = df[df.split == split]
     issues = validate(df)
+    man_info = None
+    if manifest:
+        m_issues, man_info = check_manifest(path, manifest)
+        issues += m_issues
     outdir = Path(out)
     outdir.mkdir(parents=True, exist_ok=True)
     report = dict(input=str(path), manifest_version=manifest_version,
                   split=sorted(df.split.unique().tolist()),
                   provenance=sorted(df.provenance.unique().tolist()),
                   rows=len(df), sessions=int(df.session_id.nunique()),
-                  pairs=int(df.pair_id.nunique()), acceptance_issues=issues)
+                  pairs=int(df.pair_id.nunique()), manifest_check=man_info,
+                  acceptance_issues=issues)
     if issues:
         (outdir / "acceptance_report.json").write_text(json.dumps(report, indent=2))
         print(json.dumps(report, indent=2))
@@ -432,13 +495,24 @@ def run(path: str, manifest_version: str, out: str = "results", split: str | Non
         mean, lo, hi = random_abstention_interval(f.E, f.A, min(target, f.A))
         rand[cond] = dict(target_A=target, expected_risk=mean, interval95=[lo, hi])
 
+    er = table[table.method == "evidence_rule"].set_index("condition")
+    structural = {c: dict(coverage=(None if c not in er.index else er.loc[c, "coverage"]),
+                          expected="0 by construction (J1-R6)")
+                  for c in STRUCTURAL_ZERO}
+    for c, v in structural.items():
+        if v["coverage"] not in (None, 0, 0.0):
+            v["warning"] = "non-zero coverage contradicts J1-R6: report to Devansh"
     h2 = perm_test_h2(df)
     family = holm({"H1": h1_by_cond.get(PRIMARY_CONDITION, {}).get("p"),
                    "H2a": h2["H2a_coverage"]["p"], "H2b": h2["H2b_risk"]["p"]})
     report.update(table="table_metrics.csv", H1=h1_by_cond, H2=h2,
                   random_abstention_reference=rand, holm=family,
+                  descriptive_structural_zero=structural,
                   settings=dict(alpha=ALPHA, n_perm=N_PERM, n_boot=N_BOOT, seed=SEED,
-                                primary_condition=PRIMARY_CONDITION))
+                                primary_condition=PRIMARY_CONDITION,
+                                h2_conditions=list(H2_CONDITIONS),
+                                holm_family=["H1", "H2a", "H2b"],
+                                expected_config=EXPECTED_CONFIG, expected_c4_k=EXPECTED_C4_K))
     (outdir / "analysis_report.json").write_text(json.dumps(report, indent=2, default=float))
     try:
         plot_metrics(table, outdir / "fig_coverage_risk.png", provenance=report["provenance"])
@@ -454,5 +528,6 @@ if __name__ == "__main__":
     ap.add_argument("manifest_version")
     ap.add_argument("--out", default="results")
     ap.add_argument("--split", default=None, choices=["pilot", "main"])
+    ap.add_argument("--manifest", default=None, help="manifest.json; verifies sha256, config, k")
     a = ap.parse_args()
-    run(a.csv, a.manifest_version, a.out, a.split)
+    run(a.csv, a.manifest_version, a.out, a.split, a.manifest)

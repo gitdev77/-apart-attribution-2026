@@ -121,14 +121,74 @@ def test_permutation_null_and_alternative():
     assert r["statistic"] < 0 and r["p"] < 0.05            # fixture built so evidence rule errs less
 
 
+def test_h2_uses_only_c1_and_c4():
+    """J1-R9: H2a/H2b compare C1 vs C4 only. Changing C2/C3 must not change H2."""
+    df = fake_handoff(10, seed=4)
+    base = S.perm_test_h2(df, n_perm=300)
+    assert base["conditions"] == ["C1", "C4"]
+    alt = df.copy()
+    m = (alt.method_id == "evidence_rule") & alt.condition_id.isin(["C2", "C3"])
+    alt.loc[m, "judgment"] = alt.loc[m, "reference_label"]          # make C2/C3 perfect
+    other = S.perm_test_h2(alt, n_perm=300)
+    for key in ("H2a_coverage", "H2b_risk"):
+        assert base[key]["statistic"] == other[key]["statistic"]
+        assert base[key]["p"] == other[key]["p"]
+    assert base["H2a_coverage"]["statistic"] > 0                  # fixture: C1 coverage > C4
+
+
+def test_h2b_not_testable_when_c4_has_no_definite_judgments():
+    df = fake_handoff(6, seed=5)
+    m = (df.method_id == "evidence_rule") & (df.condition_id == "C4")
+    df.loc[m, "judgment"] = "abstain"
+    r = S.perm_test_h2(df, n_perm=200)
+    assert r["H2b_risk"]["p"] is None and "not testable" in r["H2b_risk"]["note"]
+    assert r["H2a_coverage"]["p"] is not None
+    fam = S.holm({"H1": 0.01, "H2a": r["H2a_coverage"]["p"], "H2b": r["H2b_risk"]["p"]})
+    assert fam["H2b"]["note"] == "not tested" and len([k for k in fam if fam[k]["p"] is not None]) == 2
+
+
+def _write_pair(tmp, df, sha_override=None, config="cfg-1.2", k=12, crlf=False):
+    import hashlib, json
+    path = Path(tmp) / "h.csv"
+    df.to_csv(path, index=False, lineterminator="\r\n" if crlf else "\n")
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    man = dict(sha256=sha_override or sha, config=config, status="PILOT",
+               conditions={"C4": f"first k={k} events of the C1 stream"})
+    mpath = Path(tmp) / "manifest.json"
+    mpath.write_text(json.dumps(man))
+    return path, mpath, sha
+
+
+def test_manifest_check(tmp_path):
+    df = fake_handoff(2)
+    h, m, _ = _write_pair(tmp_path, df)
+    assert S.check_manifest(h, m)[0] == []
+    h, m, _ = _write_pair(tmp_path, df, config="cfg-1.1", k=5)
+    msgs = " ".join(S.check_manifest(h, m)[0])
+    assert "cfg-1.1" in msgs and "k = 5" in msgs
+    # manifest hash taken from an LF file, local copy rewritten to CRLF -> flagged as line-ending issue
+    _, _, lf_sha = _write_pair(tmp_path, df)
+    h, m, _ = _write_pair(tmp_path, df, sha_override=lf_sha, crlf=True)
+    msgs = S.check_manifest(h, m)[0]
+    assert len(msgs) == 1 and "line-ending" in msgs[0]
+
+
 def test_end_to_end(tmp_path):
     """tmp_path: pytest's built-in temporary directory (a pathlib.Path)."""
     out_dir = Path(tmp_path)
     df = fake_handoff(15, seed=3)
     path = Path(out_dir) / "FAKE_fixture.csv"
     df.to_csv(path, index=False)
-    rep = S.run(str(path), "FAKE-fixture", out=str(Path(out_dir) / "results_FAKE"))
+    import hashlib, json
+    man = Path(out_dir) / "FAKE_manifest.json"
+    man.write_text(json.dumps(dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                                   config="cfg-1.2", status="PILOT",
+                                   conditions={"C4": "first k=12 events"})))
+    rep = S.run(str(path), "FAKE-fixture", out=str(Path(out_dir) / "results_FAKE"), manifest=str(man))
     assert rep["acceptance_issues"] == []
+    assert rep["settings"]["h2_conditions"] == ["C1", "C4"]
+    assert rep["settings"]["holm_family"] == ["H1", "H2a", "H2b"]
+    assert set(rep["descriptive_structural_zero"]) == {"C2", "C3"}
     assert set(rep["holm"]) == {"H1", "H2a", "H2b"}
     assert (Path(out_dir) / "results_FAKE" / "fig_coverage_risk.png").exists()
     t = pd.read_csv(Path(out_dir) / "results_FAKE" / "table_metrics.csv")
@@ -143,6 +203,6 @@ if __name__ == "__main__":
     S.N_PERM, S.N_BOOT = 1000, 500  # speed for the self-test only
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
-            fn(Path(out)) if name == "test_end_to_end" else fn()
+            fn(Path(out)) if name in ("test_end_to_end", "test_manifest_check") else fn()
             print("PASS", name)
     print("all tests passed; fake outputs in", out)
