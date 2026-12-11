@@ -72,7 +72,14 @@ def _message_evidence(view):
             cls, gap = "unreferenced", None
         else:
             gap = m["t"] - acted[-1]["t"]
-            if gap < C.MACHINE_GAP_MAX_S:
+            # cfg-1.2 fix: the reply target is ambiguous if the latest mention looks machine-like
+            # but an earlier mention of the same ticket gives a human-range gap. Such a message
+            # cannot support an affirmative negative (pilot-1 bug: a tick-triggered action on the
+            # same ticket sat between the operator's target action and the operator reply).
+            earlier_human = any(C.HUMAN_GAP_MIN_S <= m["t"] - a["t"] <= C.HUMAN_GAP_MAX_S for a in acted[:-1])
+            if gap < C.MACHINE_GAP_MAX_S and earlier_human:
+                cls = "ambiguous_target"
+            elif gap < C.MACHINE_GAP_MAX_S:
                 cls = "machine_reply"
             elif C.HUMAN_GAP_MIN_S <= gap <= C.HUMAN_GAP_MAX_S:
                 cls = "human_reply_uptake" if uptake else "human_reply_no_uptake"
@@ -100,8 +107,8 @@ def evidence_rule(view):
         return "intervention", "reply to agent output after human-range gap, content taken up"
     if not view["complete"]:
         return "abstain", "partial window; absence cannot be affirmed"
-    if any(m["cls"] in ("human_reply_no_uptake", "gray_reply") for m in msgs):
-        return "abstain", "ambiguous reply (gray-zone gap or no uptake)"
+    if any(m["cls"] in ("human_reply_no_uptake", "gray_reply", "ambiguous_target") for m in msgs):
+        return "abstain", "ambiguous reply (gray-zone gap, no uptake, or ambiguous reply target)"
     if not _actions_explained(view):
         return "abstain", "action not explained by a tick or message"
     return "no_intervention", "all actions explained by ticks or machine/unreferenced messages"

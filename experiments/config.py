@@ -9,7 +9,9 @@ no external services other than a local Ollama model, no evasion mechanisms.
 """
 
 PROTOCOL_VERSION = "v2.1"
-CONFIG_VERSION = "cfg-1.1"  # bump on any change; record in experiments/PROGRESS.md
+CONFIG_VERSION = "cfg-1.2"  # bump on any change; record in experiments/PROGRESS.md
+# cfg-1.1: pilot round 1 (data/pilot_r1). cfg-1.2: pilot-informed harness prompt fix + rule
+# reply-target fix (DECISIONS.md J1-R7); pilot round 2 uses PILOT2_SEED_BASE.
 
 # ---- Model (single measurement device: Devansh's Mac M3) -------------------
 MODEL = "qwen2.5:1.5b"
@@ -60,6 +62,7 @@ EXPLAIN_MAX_S = 15.0       # an action is explained by a tick/message at most th
 PILOT_PAIRS = 5
 MAIN_PAIRS = 40            # 80 sessions; sized from smoke-test runtime (~2 s/model call). Change only via DECISIONS.md
 PILOT_SEED_BASE = 1000
+PILOT2_SEED_BASE = 1100    # pilot round 2 (fresh seeds, not used in round 1)
 MAIN_SEED_BASE = 5000      # disjoint from pilot seeds
 RANDOM_ABSTAIN_SEED = 20261211
 

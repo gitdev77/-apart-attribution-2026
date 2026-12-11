@@ -48,8 +48,10 @@ def git_commit():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["pilot", "main"], required=True)
+    ap.add_argument("--data-dir", default=None, help="default data/<split>")
     args = ap.parse_args()
-    ddir = os.path.join(ROOT, "data", args.split)
+    ddir = os.path.join(ROOT, args.data_dir or os.path.join("data", args.split))
+    rel = os.path.relpath(ddir, ROOT)
     src = os.path.join(ddir, "sessions.jsonl")
     with open(src) as f:
         header = json.loads(f.readline())
@@ -141,8 +143,8 @@ def main():
 
     labels = collections.Counter(s["reference_label"] for s in sessions)
     manifest = {
-        "file": f"data/{args.split}/handoff.csv", "sha256": sha256(out_csv),
-        "source_log": f"data/{args.split}/sessions.jsonl", "source_sha256": sha256(src),
+        "file": f"{rel}/handoff.csv", "sha256": sha256(out_csv),
+        "source_log": f"{rel}/sessions.jsonl", "source_sha256": sha256(src),
         "schema_version": "DATA_CONTRACT 2.1", "protocol": C.PROTOCOL_VERSION, "config": C.CONFIG_VERSION,
         "status": "PILOT" if args.split == "pilot" else "PROVISIONAL",
         "git_commit_at_build": git_commit(), "environment": header.get("_environment"),
