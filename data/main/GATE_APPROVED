@@ -1,0 +1,6 @@
+G1 gate: GO (DECISIONS.md J1-R11, 11 Dec 2026, about 22:50 IST)
+Approvers: Devansh (approved), Medha (approved, as reported by Devansh after their joint sync)
+Frozen protocol: v2.1 as amended by J1-R6..J1-R10; config cfg-1.2; C4 k = 12
+Code at unlock: 27eba918d00dc13e1b8091313ef6fd3be29ef5ba (pre-registered analysis merged at a340f67)
+Source log: data/main/sessions.jsonl sha256 7211ee195c86636cc60f5bf9b358516132394422ac3c8ae1d91da56c7b2a0508 (verified OK before scoring)
+Unlocked: 11 Dec 2026 23:01 IST
